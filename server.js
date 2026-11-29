@@ -93,9 +93,15 @@ if (!registro) {
 if (registro.senha !== req.body.senha) {
     return res.redirect("/login");
 }
-res.redirect("/show");
+res.redirect("/search");
 });
 
+//exibir a página de pesquisa
+api.get("/search", async (req, res) => {
+    const query = req.query.query;
+    res.render("search.ejs", { resultados: [] 
+    })});
+    
 //pesquisar
 api.get("/search", async (req, res) => {
     const query = req.query.query;
@@ -107,8 +113,3 @@ api.get("/search", async (req, res) => {
     res.render("search.ejs", { resultados });
 });
 
-//exibir a página de pesquisa
-api.get("/search", async (req, res) => {
-    const query = req.query.query;
-    res.render("search.ejs", { resultados: [] 
-    })});
