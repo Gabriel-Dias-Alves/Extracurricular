@@ -21,6 +21,8 @@ api.post("/show", async (req, res)=>{
     await collection.insertOne({
         nomeCompleto:req.body.nomeCompleto,
         email:req.body.email,
+        cpf:req.body.CPF,
+        senha:req.body.senha
     })
     res.redirect("/show")
 })
@@ -35,7 +37,9 @@ api.post("/edit/:id", async (req, res)=>{  //function do servidor
     await collection.updateOne({_id: new ObjectId(req.params.id)},  // Banco de dados
     {$set:{
         nomeCompleto:req.body.nomeCompleto, 
-        email:req.body.email}})
+        email:req.body.email,
+        cpf:req.body.CPF,
+        senha:req.body.senha}})
     res.redirect("/show")
 })
 // criar o servidor e iniciar o servido e o banco
@@ -69,3 +73,42 @@ api.get("/delete/:id", async (req, res)=>{
     await collection.deleteOne({_id: new ObjectId(req.params.id)})
     res.redirect("/show")
 })
+
+ // Exibir página de login
+api.get("/login", (req, res) => {
+    res.render("login.ejs");
+});
+
+api.post("/login", async (req, res) => {
+    const registro = await collection.findOne({
+        email: req.body.email
+    });
+
+// Verificar se o usuário existe
+if (!registro) {
+    return res.redirect("/login");
+}
+
+// Verificar senha
+if (registro.senha !== req.body.senha) {
+    return res.redirect("/login");
+}
+res.redirect("/show");
+});
+
+//pesquisar
+api.get("/search", async (req, res) => {
+    const query = req.query.query;
+   
+    if (!query) {
+        return res.render("search.ejs", { resultados: [] });
+    }
+    const urlGoogle = "https://google.com/search?q=" + encodeURIComponent(query);
+    res.render("search.ejs", { resultados });
+});
+
+//exibir a página de pesquisa
+api.get("/search", async (req, res) => {
+    const query = req.query.query;
+    res.render("search.ejs", { resultados: [] 
+    })});

@@ -11,15 +11,15 @@
     <body>
         <herder>
             <img class="logo" src="/logo.png" alt="logo EXTRACURRICULAR">
-            <h1>EXTRACURRICULAR</h1>
         </herder>
         <div class="container">
         <h2>Editar Cadastro</h2>
         <% cadastro.forEach(function(details) { %>
             <form action="/edit/<%= details._id %>" method="POST">
-                <input type="text" value="<%= details.nomeCompleto %>" name="nomeCompleto">
-                <input type="e-mail" value="<%= details.email %>" name="email">
-                <br/>
+                <input type="text" placeholder="Nome" value="<%= details.nomeCompleto %>" name="nomeCompleto">
+                <input type="text" placeholder="CPF" value="<%= details.CPF %>" name="CPF">
+                <input type="email" placeholder="Email" value="<%= details.email %>" name="email">
+                <input type="password" placeholder="Senha" name="senha">
                 <button type="submit">Editar</button>
                 <button><a href="/show">Todos os Cadastros</a></button>
             </form>

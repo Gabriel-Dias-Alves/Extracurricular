@@ -11,7 +11,6 @@
 <body>
     <herder>
         <img class="logo" src="/logo.png" alt="logo EXTRACURRICULAR">
-        <h1>EXTRACURRICULAR</h1>
     </herder>
     <div class="container">
     <h2><center>Cadastros</center></h2>
@@ -22,6 +21,7 @@
             <tr>
                 <td>Nome Completo</td>
                 <td>E-mail</td>
+                <td>CPF</td>
                 <td>Ação</td>
             </tr>
         </thead>
@@ -30,6 +30,7 @@
                 <tr>
                     <td><%= details.nomeCompleto %></td>
                     <td><%= details.email %></td>
+                    <td><%= details.CPF %></td>
                     
                     <td><a href="/edit/<%= details._id %>">Alterar</a> - 
                         <a href="/delete/<%= details._id %>">Deletar</a></td>
