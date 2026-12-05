@@ -21,7 +21,7 @@ api.post("/show", async (req, res)=>{
     await collection.insertOne({
         nomeCompleto:req.body.nomeCompleto,
         email:req.body.email,
-        cpf:req.body.CPF,
+        cpf:req.body.cpf,
         senha:req.body.senha
     })
     res.redirect("/show")
@@ -38,7 +38,7 @@ api.post("/edit/:id", async (req, res)=>{  //function do servidor
     {$set:{
         nomeCompleto:req.body.nomeCompleto, 
         email:req.body.email,
-        cpf:req.body.CPF,
+        cpf:req.body.cpf,
         senha:req.body.senha}})
     res.redirect("/show")
 })
@@ -51,7 +51,7 @@ async function iniciar(){
     console.log("Conectou!!")
 
     api.listen(3000, ()=>{
-        console.log("Estamos online! birrr")
+        console.log("Estamos online! birrr!!!")
     })
 }
 
@@ -96,20 +96,19 @@ if (registro.senha !== req.body.senha) {
 res.redirect("/search");
 });
 
-//exibir a página de pesquisa
-api.get("/search", async (req, res) => {
+
+// Página de pesquisa
+api.get("/search", (req, res) => {
+    res.render("search.ejs");
+});
+
+// Pesquisa no Google
+api.get("/pesquisar", (req, res) => {
     const query = req.query.query;
-    res.render("search.ejs", { resultados: [] 
-    })});
-    
-//pesquisar
-api.get("/search", async (req, res) => {
-    const query = req.query.query;
-   
-    if (!query) {
-        return res.render("search.ejs", { resultados: [] });
-    }
-    const urlGoogle = "https://google.com/search?q=" + encodeURIComponent(query);
-    res.render("search.ejs", { resultados });
+
+    const urlGoogle = "https://www.google.com/search?q="
+        + encodeURIComponent(query);
+
+    res.redirect(urlGoogle);
 });
 

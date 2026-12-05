@@ -15,7 +15,7 @@ header{
 }
 header .logo{
     position: absolute;
-    top: 20%;
+    top:15%;
     
 }
 .btn-top{
@@ -33,7 +33,19 @@ header .logo{
 }
 .btn-top:hover {
     background-color: #1d4ed8;
-}    
+}
+header .theme-switch {
+    height: 20px;
+    width: 20px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    display: flex;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
@@ -132,6 +144,10 @@ h2{
 }
 .card button:hover{
     background-color: deepskyblue;
+}
+.card button a{
+    text-decoration: none;
+    color:white;
 }
 .card p{
     color: white;
