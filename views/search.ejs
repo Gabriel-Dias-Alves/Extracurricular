@@ -7,13 +7,15 @@
 </head>
 <body>
     <header>
-        <button id="theme-switch">
+        <button class="theme-switch" id="theme-switch" type="button">
             <img src="/dark_mode.svg" alt="Modo Escuro" id="dark-mode-icon">
             <img src="/light_mode.svg" alt="Modo Claro" id="light-mode-icon">
         </button>
+        
         <button><a class="btn-top" href="/show">Cadastros</a></button>
         <img class="logo" src="/logo.png" alt="logo EXTRACURRICULAR" width="200px" height="180px">
     </header>
+
     <div class="search-box">
         <form action="/pesquisar" method="GET">
             <input type="text"  class="search-text" name="query" placeholder="Pesquisar..." required>
@@ -22,5 +24,6 @@
             </button>                
         </form>
     </div>
+    <script src="/darkmode.js"></script>
 </body>
 </html>

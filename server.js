@@ -42,18 +42,20 @@ api.post("/edit/:id", async (req, res)=>{  //function do servidor
         senha:req.body.senha}})
     res.redirect("/show")
 })
-// criar o servidor e iniciar o servido e o banco
+// Conecta ao banco e so depois sobe o servidor
+async function iniciar() {
+   await client.connect()
+   const db = client.db("Extracurricular")
+   collection = db.collection("usuarios")
+   console.log("Conectado ao MongoDB")
 
-async function iniciar(){
-    await client.connect()
-    const db = client.db("Extracurricular")
-    collection = db.collection("usuarios")
-    console.log("Conectou!!")
 
-    api.listen(3000, ()=>{
-        console.log("Estamos online! birrr!!!")
-    })
+   const porta = process.env.PORT || 3000
+   api.listen(porta, function () {
+       console.log("meu servidor esta na porta " + porta)
+   })
 }
+
 
 iniciar().catch(function(erro){
     console.log("Erro ao iniciar a aplicação: " + erro)

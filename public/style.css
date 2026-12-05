@@ -35,8 +35,8 @@ header .logo{
     background-color: #1d4ed8;
 }
 header .theme-switch {
-    height: 20px;
-    width: 20px;
+    height: 25px;
+    width: 25px;
     padding: 0;
     border-radius: 50%;
     background-color: transparent;
@@ -252,4 +252,47 @@ td button:hover {
     position: absolute;
     right: 100%
     
+}
+
+
+/*teste de  darkmode*/
+
+
+/* DARK MODE */
+body.dark-mode {
+    background-image: url("/fundo-dark.png") !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+}
+
+/* BARRA DE PESQUISA */
+body.dark-mode .search-box {
+    background-color: #242424 !important;
+    border: 1px solid #555 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* CAMPO DE TEXTO */
+body.dark-mode .search-box input {
+    background-color: transparent !important;
+    color: white !important;
+}
+
+/* PLACEHOLDER */
+body.dark-mode .search-box input::placeholder {
+    color: #aaa !important;
+}
+
+/* BOTÃO DA LUPA */
+body.dark-mode .search-box button {
+    background-color: transparent !important;
+}
+
+/* BOTÃO CADASTROS */
+body.dark-mode .btn-top {
+    background-color: #333;
+    color: white;
 }
