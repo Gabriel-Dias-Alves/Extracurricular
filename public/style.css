@@ -16,6 +16,9 @@ header{
 header .logo{
     position: absolute;
     top:15%;
+    height: auto;
+    max-width: 100%;
+    display: block;
     
 }
 .btn-top{
