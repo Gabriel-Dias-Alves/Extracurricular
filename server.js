@@ -52,7 +52,7 @@ async function iniciar() {
 
    const porta = process.env.PORT || 3000
    api.listen(porta, function () {
-       console.log("meu servidor esta na porta " + porta)
+       console.log("Estamos conectados birr!")
    })
 }
 
