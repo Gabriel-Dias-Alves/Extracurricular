@@ -16,7 +16,7 @@ header{
 header .logo{
     position: absolute;
     top:15%;
-    width: 250px;
+    width: 180px;
     height: auto;
     display: block;
     
@@ -103,6 +103,18 @@ body {
     background-color: deepskyblue;
 }
 
+h2{
+    color: white;
+    margin-bottom: 20px;
+}
+p{
+    margin-top: 30px;
+   font-family: 'Poppins', sans-serif;
+   color: white;
+    font-size: 20px;
+    text-align: center;
+}
+
 .card{
     display: relative;
     background-color: rgba(0, 0, 0, 0.50);
@@ -113,10 +125,7 @@ body {
     margin:auto;
    
 }
-h2{
-    color: white;
-    margin-bottom: 20px;
-}
+
 .card h2{
     color: white;
     margin-bottom: 20px;
