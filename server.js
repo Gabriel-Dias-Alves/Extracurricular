@@ -24,7 +24,7 @@ api.post("/show", async (req, res)=>{
         cpf:req.body.cpf,
         senha:req.body.senha
     })
-    res.redirect("/show")
+    res.redirect("/search")
 })
 
 api.get("/show", async (req, res)=>{
