@@ -135,11 +135,22 @@ Este projeto tem como finalidade aplicar conhecimentos adquiridos durante o curs
 - Renderização dinâmica de páginas;
 - Desenvolvimento de aplicações web.
 
+## 🌐 Acesse o projeto online
+
+O ExtraCurricular está hospedado na plataforma **Render**, permitindo o acesso diretamente pelo navegador, sem necessidade de instalação ou configuração local.
+
+<https://extracurricular-dos3.onrender.com/login>
+
+**Status:** Aplicação publicada e disponível online.
+
+**Plataforma de hospedagem:** [Render](https://render.com/)
+
+**Acesso:** [Acessar ExtraCurricular](https://extracurricular-dos3.onrender.com/login)
 ---
 
 ## 👨‍💻 Desenvolvedor
 
-**Gabriel Dias Alves**
+**Gabriel Dias Alves**,
 **Pedro Paulo Matsui**
 
 Projeto desenvolvido para fins educacionais como parte de um Projeto Integrador (PI).
